@@ -1,0 +1,82 @@
+.admin-header {
+  background-color: var(--bg-amarillo);
+  padding: 40px 0;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+
+  .eyebrow {
+    margin: 0 0 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cafe-medio);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+}
+
+.header-usuario {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.admin-nombre {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--cafe-oscuro);
+}
+
+.admin-contenido {
+  padding: 32px 0 68px;
+}
+
+.tabs-barra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.tab-pill {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--bg-amarillo-suave);
+  color: var(--cafe-oscuro);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &.activa {
+    background-color: var(--cafe-oscuro);
+    color: var(--blanco);
+  }
+}
+
+.placeholder-card {
+  padding: 32px;
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 0;
+    color: var(--cafe-medio);
+  }
+}

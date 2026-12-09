@@ -1,0 +1,55 @@
+<section class="login-page">
+  <div class="container">
+    <div class="card login-card">
+      <div class="card-acento"></div>
+
+      <div class="login-body">
+        <p class="eyebrow">PANEL ADMINISTRATIVO</p>
+        <h1>Hola de nuevo.</h1>
+        <p class="subtitulo">
+          Inicia sesión para gestionar el menú, pedidos y reservas de Purin Puding.
+        </p>
+
+        @if (mensajeError) {
+          <div class="alerta-rosa" role="alert">
+            {{ mensajeError }}
+          </div>
+        }
+
+        <form [formGroup]="formulario" (ngSubmit)="iniciarSesion()" novalidate>
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input
+              id="correo"
+              type="email"
+              formControlName="correo"
+              placeholder="admin@purinpuding.cafe"
+              autocomplete="email" />
+            @if (mostrarError('correo')) {
+              <span class="error-texto">Ingresa un correo electrónico válido.</span>
+            }
+          </div>
+
+          <div class="campo">
+            <label for="password">Contraseña</label>
+            <input
+              id="password"
+              type="password"
+              formControlName="password"
+              placeholder="••••••••"
+              autocomplete="current-password" />
+            @if (mostrarError('password')) {
+              <span class="error-texto">Ingresa tu contraseña.</span>
+            }
+          </div>
+
+          <button type="submit" class="btn-cafe btn-entrar" [disabled]="cargando">
+            {{ cargando ? 'Verificando...' : 'Entrar al panel →' }}
+          </button>
+        </form>
+
+        <a class="volver-link" routerLink="/">← Volver a la tienda</a>
+      </div>
+    </div>
+  </div>
+</section>

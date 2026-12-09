@@ -1,0 +1,112 @@
+<section class="carrito-page">
+  <div class="container">
+    <header class="carrito-header">
+      <p class="eyebrow">TU BOLSITA DE FELICIDAD</p>
+      <h1>Tu pedido, con mucho cariño.</h1>
+      <p class="subtitulo">
+        Tienes {{ carritoService.cantidadTotal() }}
+        {{ carritoService.cantidadTotal() === 1 ? 'delicia' : 'delicias' }} esperando por ti.
+      </p>
+    </header>
+
+    @if (carritoService.items().length === 0) {
+      <div class="card carrito-vacio">
+        <p class="vacio-titulo">Tu bolsita está vacía por ahora</p>
+        <p class="vacio-texto">Explora nuestro menú y agrega tus postres y bebidas favoritas.</p>
+        <a class="btn-cafe" routerLink="/menu">Explorar el menú →</a>
+      </div>
+    } @else {
+      <div class="carrito-grid">
+        <div class="carrito-items-col">
+          <div class="items-lista">
+            @for (item of carritoService.items(); track item.productoId + '-' + (item.extraId ?? 'base'); let i = $index) {
+              <article class="card item-card">
+                <a class="item-foto" [routerLink]="['/menu', item.productoId]">
+                  <img [src]="item.imagenUrl" [alt]="item.nombre" />
+                </a>
+
+                <div class="item-info">
+                  <div class="item-top">
+                    <div>
+                      <h2>
+                        <a [routerLink]="['/menu', item.productoId]">{{ item.nombre }}</a>
+                      </h2>
+                      <p class="item-extra">
+                        {{ item.extraNombre || 'Sin extras' }} · {{ item.cantidad }}
+                        {{ item.cantidad === 1 ? 'pieza' : 'piezas' }}
+                      </p>
+                    </div>
+                    <span class="item-precio">${{ precioLinea(item) }}</span>
+                  </div>
+
+                  <div class="item-controles">
+                    <div class="cantidad-mini">
+                      <button type="button" aria-label="Disminuir cantidad" (click)="cambiarCantidad(i, -1)">−</button>
+                      <span>{{ item.cantidad }}</span>
+                      <button type="button" aria-label="Aumentar cantidad" (click)="cambiarCantidad(i, 1)">+</button>
+                    </div>
+
+                    <button type="button" class="btn-quitar" (click)="quitar(i)">Quitar</button>
+                  </div>
+                </div>
+              </article>
+            }
+          </div>
+
+          <aside class="aviso-matcha">
+            <h3>Hecho para ti, no para esperar.</h3>
+            <p>Preparamos tu pedido al confirmar el pago. Puedes recogerlo en 15–20 minutos.</p>
+          </aside>
+
+          <a class="seguir-link" routerLink="/menu">← Seguir explorando el menú</a>
+        </div>
+
+        <aside class="resumen-card">
+          <h2>Tu momento dulce</h2>
+
+          <div class="resumen-lineas">
+            @for (item of carritoService.items(); track item.productoId + '-' + (item.extraId ?? 'base')) {
+              <div class="resumen-fila">
+                <span>{{ item.cantidad }} × {{ item.nombre }}</span>
+                <span>${{ precioLinea(item) }}</span>
+              </div>
+            }
+          </div>
+
+          <div class="resumen-totales">
+            <div class="resumen-fila">
+              <span>Subtotal</span>
+              <span>${{ carritoService.subtotal() }}</span>
+            </div>
+            <div class="resumen-fila">
+              <span>Recoger en cafetería</span>
+              <span>Gratis</span>
+            </div>
+          </div>
+
+          <div class="resumen-total-final">
+            <span>Total</span>
+            <strong>${{ carritoService.subtotal() }} MXN</strong>
+          </div>
+
+          <p class="resumen-iva">IVA incluido. Sin cargos sorpresa.</p>
+
+          <a class="btn-cafe btn-continuar" routerLink="/pago">Continuar al pago →</a>
+        </aside>
+      </div>
+    }
+  </div>
+</section>
+
+@if (recomendados.length > 0) {
+  <section class="antojito-banda">
+    <div class="container">
+      <h2>Un último antojito...</h2>
+      <div class="recomendados-grid">
+        @for (rec of recomendados; track rec.id) {
+          <app-producto-card [producto]="rec" modo="menu" />
+        }
+      </div>
+    </div>
+  </section>
+}

@@ -1,0 +1,123 @@
+<section class="detalle-page">
+  <div class="container">
+    @if (cargando) {
+      <p class="estado-texto">Cargando delicia...</p>
+    } @else if (noEncontrado) {
+      <div class="card estado-box">
+        <h1>Delicia no encontrada</h1>
+        <p>Parece que este antojo ya no está en el menú.</p>
+        <a class="btn-cafe" routerLink="/menu">Volver al menú</a>
+      </div>
+    } @else if (error) {
+      <div class="card estado-box">
+        <h1>Ups, algo salió mal</h1>
+        <p>{{ error }}</p>
+        <a class="btn-cafe" routerLink="/menu">Volver al menú</a>
+      </div>
+    } @else if (producto) {
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a routerLink="/menu">Menú</a>
+        <span>/</span>
+        <span>{{ producto.categoriaNombre }}</span>
+        <span>/</span>
+        <span class="actual">{{ producto.nombre }}</span>
+      </nav>
+
+      <div class="detalle-grid">
+        <div class="detalle-media">
+          @if (!producto.disponible) {
+            <span class="badge-agotado">Agotado</span>
+          }
+          <img [src]="producto.imagenUrl" [alt]="producto.nombre" />
+        </div>
+
+        <div class="detalle-info">
+          @if (producto.etiqueta) {
+            <p class="eyebrow">{{ producto.etiqueta }}</p>
+          }
+
+          <h1>{{ producto.nombre }}</h1>
+          <p class="precio-base">${{ producto.precio }} MXN</p>
+          <p class="descripcion-larga">{{ producto.descripcionLarga || producto.descripcionCorta }}</p>
+
+          @if (producto.extras.length > 0) {
+            <div class="extras-bloque">
+              <p class="extras-titulo">Hazlo a tu gusto</p>
+              <div class="extras-pills">
+                @for (extra of producto.extras; track extra.id) {
+                  <button
+                    type="button"
+                    class="extra-pill"
+                    [class.activo]="extraSeleccionado?.id === extra.id"
+                    (click)="seleccionarExtra(extra)">
+                    @if (extra.precioAdicional > 0) {
+                      {{ extra.nombre }} +${{ extra.precioAdicional }}
+                    } @else {
+                      {{ extra.nombre }}
+                    }
+                    @if (extraSeleccionado?.id === extra.id) {
+                      <span> ✓</span>
+                    }
+                  </button>
+                }
+              </div>
+            </div>
+          }
+
+          <div class="accion-fila">
+            <div class="cantidad-pill" aria-label="Selector de cantidad">
+              <button type="button" (click)="cambiarCantidad(-1)" [disabled]="cantidad <= 1 || !producto.disponible">
+                −
+              </button>
+              <span>{{ cantidad }}</span>
+              <button type="button" (click)="cambiarCantidad(1)" [disabled]="!producto.disponible">
+                +
+              </button>
+            </div>
+
+            <button
+              type="button"
+              class="btn-cafe btn-agregar-pedido"
+              [disabled]="!producto.disponible"
+              (click)="agregarAlPedido()">
+              @if (!producto.disponible) {
+                Producto agotado por hoy
+              } @else if (agregado) {
+                ¡Agregado a tu pedido! ✓
+              } @else {
+                Agregar a mi pedido · ${{ precioTotalCalculado }}
+              }
+            </button>
+          </div>
+
+          <div class="notas-discretas">
+            <p>Hecho al momento · Listo en 15–20 min</p>
+            @if (producto.alergenos) {
+              <p>{{ producto.alergenos }}</p>
+            }
+          </div>
+
+          @if (producto.datoDulce) {
+            <aside class="dato-dulce">
+              <h2>Un pequeño dato dulce</h2>
+              <p>{{ producto.datoDulce }}</p>
+            </aside>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+@if (producto && recomendados.length > 0) {
+  <section class="recomendados-banda">
+    <div class="container">
+      <h2>Se llevan muy bonito juntos.</h2>
+      <div class="recomendados-grid">
+        @for (rec of recomendados; track rec.id) {
+          <app-producto-card [producto]="rec" modo="menu" />
+        }
+      </div>
+    </div>
+  </section>
+}

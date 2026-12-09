@@ -1,0 +1,146 @@
+.barra-superior {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.conteo {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--cafe-medio);
+}
+
+.alerta-error {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: var(--rosa-pastel);
+  color: #8b2e2e;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.estado-texto {
+  color: var(--cafe-medio);
+}
+
+.vacio-card {
+  padding: 32px;
+  text-align: center;
+  color: var(--cafe-medio);
+}
+
+.tabla-card {
+  overflow: hidden;
+}
+
+.tabla-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+th,
+td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--borde-suave);
+  font-size: 0.88rem;
+}
+
+th {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cafe-medio);
+  background-color: #FCF9F4;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.cliente-nombre {
+  display: block;
+  font-weight: 700;
+}
+
+.cliente-correo {
+  font-size: 0.78rem;
+  color: var(--cafe-medio);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.notas-celda {
+  max-width: 220px;
+  color: var(--cafe-medio);
+}
+
+.estado-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+
+  &.pendiente {
+    background-color: var(--bg-amarillo);
+    color: var(--cafe-oscuro);
+  }
+
+  &.confirmada {
+    background-color: var(--verde-matcha);
+    color: var(--cafe-oscuro);
+  }
+
+  &.cancelada {
+    background-color: var(--rosa-pastel);
+    color: #8b2e2e;
+  }
+}
+
+.col-acciones {
+  text-align: right;
+}
+
+.acciones-grupo {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.btn-accion {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--borde-suave);
+  background-color: var(--blanco);
+  color: var(--cafe-oscuro);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &.confirmar:hover:not(:disabled) {
+    background-color: var(--verde-matcha);
+  }
+
+  &.cancelar:hover:not(:disabled) {
+    background-color: var(--rosa-pastel);
+    color: #8b2e2e;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}

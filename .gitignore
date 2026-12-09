@@ -1,0 +1,24 @@
+# .NET / Visual Studio
+bin/
+obj/
+publish/
+.vs/
+*.user
+*.suo
+*.cache
+*.log
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+out-tsc/
+npm-debug.log*
+yarn-error.log*
+
+# Deployment archives
+*.zip
+
+# OS files
+.DS_Store
+Thumbs.db

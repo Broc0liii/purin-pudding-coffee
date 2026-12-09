@@ -1,0 +1,133 @@
+.producto-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(74, 53, 37, 0.08);
+  }
+
+  &.agotado {
+    opacity: 0.78;
+  }
+}
+
+.producto-imagen-link {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+  background-color: var(--bg-amarillo);
+  aspect-ratio: 4 / 3;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.25s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.03);
+  }
+}
+
+.badge-agotado {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: rgba(74, 53, 37, 0.86);
+  color: var(--blanco);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.producto-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding-top: 14px;
+}
+
+.producto-etiqueta {
+  margin-bottom: 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cafe-medio);
+}
+
+.producto-nombre {
+  margin: 0 0 6px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--cafe-oscuro);
+
+  a:hover {
+    text-decoration: underline;
+  }
+}
+
+.producto-desc {
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--cafe-medio);
+  flex: 1;
+}
+
+.producto-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.producto-precio-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.producto-precio {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--cafe-oscuro);
+}
+
+.separador {
+  color: var(--cafe-medio);
+}
+
+.ver-link {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--cafe-oscuro);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.btn-agregar {
+  padding: 8px 16px;
+  font-size: 0.84rem;
+  white-space: nowrap;
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+  }
+}

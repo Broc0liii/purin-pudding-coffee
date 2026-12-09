@@ -1,0 +1,160 @@
+.historia-hero {
+  background-color: var(--bg-amarillo);
+  padding: 52px 0 64px;
+
+  .eyebrow {
+    margin: 0 0 12px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cafe-medio);
+  }
+
+  h1 {
+    margin: 0 0 32px;
+    max-width: 620px;
+    font-size: clamp(2.1rem, 4.2vw, 3rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.foto-marco {
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: var(--blanco);
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 12px 30px rgba(74, 53, 37, 0.1);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.hero-texto {
+  h2 {
+    margin: 0 0 18px;
+    font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  p {
+    margin: 0 0 14px;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: var(--cafe-medio);
+  }
+
+  .frase-final {
+    margin: 18px 0 0;
+    font-weight: 700;
+    color: var(--cafe-oscuro);
+  }
+}
+
+.valores-section {
+  padding: 68px 0 40px;
+}
+
+.seccion-titulo {
+  margin: 0 0 28px;
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.valores-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.valor-card {
+  padding: 28px;
+  border-radius: 18px;
+
+  &.rosa {
+    background-color: var(--rosa-pastel);
+  }
+
+  &.matcha {
+    background-color: var(--verde-matcha);
+  }
+
+  &.amarillo {
+    background-color: var(--bg-amarillo);
+  }
+
+  .valor-num {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--cafe-oscuro);
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 1.12rem;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--cafe-medio);
+  }
+}
+
+.galeria-section {
+  padding: 40px 0 72px;
+}
+
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.galeria-foto {
+  overflow: hidden;
+  border-radius: 18px;
+  background-color: var(--blanco);
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 6px 20px rgba(74, 53, 37, 0.06);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+@media (max-width: 860px) {
+  .historia-hero {
+    padding: 40px 0 48px;
+  }
+
+  .hero-grid,
+  .valores-grid,
+  .galeria-grid {
+    grid-template-columns: 1fr;
+  }
+}

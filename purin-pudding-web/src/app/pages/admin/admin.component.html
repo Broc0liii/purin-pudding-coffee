@@ -1,0 +1,51 @@
+<section class="admin-header">
+  <div class="container header-inner">
+    <div>
+      <p class="eyebrow">ADMINISTRACIÓN · PURIN PUDING COFFEE</p>
+      <h1>Panel de gestión</h1>
+    </div>
+
+    <div class="header-usuario">
+      <span class="admin-nombre">{{ nombreAdmin }}</span>
+      <button type="button" class="btn-blanco" (click)="cerrarSesion()">Cerrar sesión</button>
+    </div>
+  </div>
+</section>
+
+<section class="admin-contenido">
+  <div class="container">
+    <div class="tabs-barra" role="tablist">
+      <button
+        type="button"
+        class="tab-pill"
+        [class.activa]="pestanaActiva === 'productos'"
+        (click)="pestanaActiva = 'productos'">
+        Menú y productos
+      </button>
+
+      <button
+        type="button"
+        class="tab-pill"
+        [class.activa]="pestanaActiva === 'pedidos'"
+        (click)="pestanaActiva = 'pedidos'">
+        Pedidos
+      </button>
+
+      <button
+        type="button"
+        class="tab-pill"
+        [class.activa]="pestanaActiva === 'reservas'"
+        (click)="pestanaActiva = 'reservas'">
+        Reservas
+      </button>
+    </div>
+
+    @if (pestanaActiva === 'productos') {
+      <app-admin-productos />
+    } @else if (pestanaActiva === 'pedidos') {
+      <app-admin-pedidos />
+    } @else {
+      <app-admin-reservas />
+    }
+  </div>
+</section>

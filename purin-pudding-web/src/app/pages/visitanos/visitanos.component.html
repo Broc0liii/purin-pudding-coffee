@@ -1,0 +1,173 @@
+<section class="visitanos-hero">
+  <div class="container">
+    <p class="eyebrow">TU NUEVO RINCÓN FAVORITO</p>
+    <h1>Nos vemos entre café y cosas bonitas.</h1>
+
+    <div class="hero-grid">
+      <div class="foto-marco">
+        <img src="assets/img/cafe-interior.jpg" alt="Interior acogedor de Purin Puding Coffee" />
+      </div>
+
+      <div class="hero-info">
+        <h2>Purin Puding Coffee</h2>
+        <p class="eyebrow-sub">PRÓXIMAMENTE · CIUDAD DE MÉXICO</p>
+        <p class="info-desc">
+          Estamos preparando un lugar muy especial.<br>
+          La dirección se anunciará antes de la apertura.
+        </p>
+
+        <h3>Nuestro horario propuesto</h3>
+        <div class="horario-lista">
+          <div class="horario-fila">
+            <span>Lunes a viernes</span>
+            <strong>9:00–20:00</strong>
+          </div>
+          <div class="horario-fila">
+            <span>Sábado y domingo</span>
+            <strong>10:00–21:00</strong>
+          </div>
+        </div>
+
+        <p class="pregunta-contacto">
+          ¿Tienes alguna pregunta?<br>
+          <a href="mailto:hola@purinpuding.cafe">hola@purinpuding.cafe</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reserva" class="reserva-section">
+  <div class="container reserva-grid">
+    <div class="reserva-texto">
+      <p class="eyebrow">TU MESA, TU MOMENTO</p>
+      <h2>Guárdanos un lugar en tu agenda.</h2>
+      <p class="reserva-intro">
+        Déjanos tus datos para solicitar una mesa cuando abramos. Te contactaremos para confirmar disponibilidad.
+      </p>
+
+      <aside class="nota-rosa">
+        <h3>Las mejores cosas, sin prisas.</h3>
+        <p>Grupos de hasta 6 personas. Para celebraciones o grupos más grandes, escríbenos.</p>
+      </aside>
+    </div>
+
+    <div class="reserva-form-card">
+      @if (confirmacionMensaje) {
+        <div class="alerta-ok" role="status">
+          {{ confirmacionMensaje }}
+        </div>
+      }
+
+      @if (errorApi) {
+        <div class="alerta-error" role="alert">
+          {{ errorApi }}
+        </div>
+      }
+
+      <form [formGroup]="formulario" (ngSubmit)="enviarReserva()" novalidate>
+        <div class="form-fila-2">
+          <div class="campo">
+            <label for="nombre">Tu nombre</label>
+            <input
+              id="nombre"
+              type="text"
+              formControlName="nombre"
+              placeholder="¿Cómo te llamas?" />
+            @if (mostrarError('nombre')) {
+              <span class="error-texto">Ingresa tu nombre.</span>
+            }
+          </div>
+
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input
+              id="correo"
+              type="email"
+              formControlName="correo"
+              placeholder="tucorreo@ejemplo.com" />
+            @if (mostrarError('correo')) {
+              <span class="error-texto">Ingresa un correo válido.</span>
+            }
+          </div>
+        </div>
+
+        <div class="form-fila-2">
+          <div class="campo">
+            <label for="fecha">Fecha deseada</label>
+            <input
+              id="fecha"
+              type="date"
+              formControlName="fecha"
+              [min]="fechaMinima" />
+            @if (mostrarError('fecha')) {
+              <span class="error-texto">Selecciona una fecha.</span>
+            }
+          </div>
+
+          <div class="campo">
+            <label for="hora">Hora</label>
+            <select id="hora" formControlName="hora">
+              <option value="">Selecciona una hora</option>
+              @for (h of horarios; track h) {
+                <option [value]="h">{{ h }}</option>
+              }
+            </select>
+            @if (mostrarError('hora')) {
+              <span class="error-texto">Selecciona una hora.</span>
+            }
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="numeroPersonas">Número de personas</label>
+          <select id="numeroPersonas" formControlName="numeroPersonas">
+            @for (n of opcionesPersonas; track n) {
+              <option [value]="n">{{ n }} {{ n === 1 ? 'persona' : 'personas' }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="notas">Algo que debamos saber (opcional)</label>
+          <input
+            id="notas"
+            type="text"
+            formControlName="notas"
+            placeholder="¿Una ocasión especial? ¿Alguna alergia?" />
+        </div>
+
+        <button type="submit" class="btn-cafe btn-solicitar" [disabled]="enviando">
+          {{ enviando ? 'Enviando solicitud...' : 'Solicitar mi mesa →' }}
+        </button>
+
+        <p class="form-disclaimer">
+          Solicitud sujeta a apertura y disponibilidad. Recibirás la confirmación por correo; enviar este formulario no confirma una reserva.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="faq-banda">
+  <div class="container">
+    <h2>Antes de tu visita...</h2>
+
+    <div class="faq-grid">
+      <article class="faq-item">
+        <h3>¿Necesito reservar?</h3>
+        <p>Podrás venir sin reserva. Para fines de semana, te recomendamos solicitar una mesa.</p>
+      </article>
+
+      <article class="faq-item">
+        <h3>¿Hay opciones vegetales?</h3>
+        <p>Sí, podrás elegir leche vegetal. Consulta con nuestro equipo las opciones de temporada.</p>
+      </article>
+
+      <article class="faq-item">
+        <h3>¿Puedo pedir para llevar?</h3>
+        <p>¡Claro! El menú incluye pedidos para recoger y disfrutar donde prefieras.</p>
+      </article>
+    </div>
+  </div>
+</section>

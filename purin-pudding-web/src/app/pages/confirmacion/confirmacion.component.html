@@ -1,0 +1,107 @@
+<section class="confirmacion-banda">
+  <div class="container">
+    @if (cargando) {
+      <p class="estado-texto">Buscando tu pedido...</p>
+    } @else if (noEncontrado) {
+      <div class="card estado-box">
+        <h1>No encontramos ese folio</h1>
+        <p>Revisa que el número de pedido esté bien escrito o vuelve al inicio.</p>
+        <a class="btn-cafe" routerLink="/">Volver al inicio</a>
+      </div>
+    } @else if (error) {
+      <div class="card estado-box">
+        <h1>Ups, algo salió mal</h1>
+        <p>{{ error }}</p>
+        <a class="btn-cafe" routerLink="/">Volver al inicio</a>
+      </div>
+    } @else if (pedido) {
+      <div class="confirmacion-grid">
+        <div class="confirmacion-izq">
+          <p class="eyebrow">PEDIDO CONFIRMADO · {{ pedido.folio }}</p>
+          <h1>¡Un momento feliz ya viene en camino!</h1>
+          <p class="subtitulo">
+            Gracias por elegirnos. Ya estamos preparando algo delicioso para ti.
+          </p>
+
+          <div class="card estado-card">
+            <h2>Listo para recoger en 15–20 min</h2>
+
+            <ul class="pasos-lista">
+              <li class="activo">
+                <span class="paso-num">01</span>
+                <span>Confirmado</span>
+                <span class="check">✓</span>
+              </li>
+              <li [class.activo]="pasoActual >= 2">
+                <span class="paso-num">02</span>
+                <span>En preparación</span>
+                @if (pasoActual >= 2) {
+                  <span class="check">✓</span>
+                }
+              </li>
+              <li [class.activo]="pasoActual >= 3">
+                <span class="paso-num">03</span>
+                <span>Listo para disfrutar</span>
+                @if (pasoActual >= 3) {
+                  <span class="check">✓</span>
+                }
+              </li>
+            </ul>
+
+            <p class="aviso-folio">
+              Te avisaremos por correo cuando puedas pasar.<br>
+              Muestra el número {{ pedido.folio }} al recoger.
+            </p>
+          </div>
+
+          <div class="confirmacion-botones">
+            <a class="btn-cafe" routerLink="/">Volver al inicio</a>
+            <a class="btn-blanco" routerLink="/visitanos">Cómo llegar →</a>
+          </div>
+        </div>
+
+        <div class="confirmacion-der">
+          <div class="foto-marco">
+            <img src="assets/img/purin-combo.jpg" alt="Purin caramel pudding y latte" />
+          </div>
+
+          <div class="resumen-bloque">
+            <h2>Tu momento dulce</h2>
+
+            <div class="resumen-lineas">
+              @for (item of pedido.detalles; track $index) {
+                <div class="resumen-fila">
+                  <span>
+                    {{ item.cantidad }} × {{ item.nombreProducto }}
+                    @if (item.extraSeleccionado) {
+                      <small class="extra-nota">({{ item.extraSeleccionado }})</small>
+                    }
+                  </span>
+                  <span>${{ item.subtotal }}</span>
+                </div>
+              }
+            </div>
+
+            <div class="resumen-totales">
+              <div class="resumen-fila">
+                <span>Subtotal</span>
+                <span>${{ pedido.total }}</span>
+              </div>
+              <div class="resumen-fila">
+                <span>Recoger en cafetería</span>
+                <span>Gratis</span>
+              </div>
+            </div>
+
+            <div class="resumen-total-final">
+              <span>Total</span>
+              <strong>${{ pedido.total }} MXN</strong>
+            </div>
+
+            <p class="resumen-iva">IVA incluido. Sin cargos sorpresa.</p>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

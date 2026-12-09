@@ -1,0 +1,82 @@
+<div class="barra-superior">
+  <p class="conteo">{{ pedidos.length }} {{ pedidos.length === 1 ? 'pedido registrado' : 'pedidos registrados' }}</p>
+  <button type="button" class="btn-blanco" (click)="cargarPedidos()">Actualizar lista</button>
+</div>
+
+@if (error) {
+  <div class="alerta-error" role="alert">{{ error }}</div>
+}
+
+@if (cargando) {
+  <p class="estado-texto">Cargando pedidos...</p>
+} @else if (pedidos.length === 0) {
+  <div class="card vacio-card">
+    <p>Todavía no hay pedidos registrados.</p>
+  </div>
+} @else {
+  <div class="pedidos-lista">
+    @for (pedido of pedidos; track pedido.id) {
+      <article class="card pedido-card">
+        <div class="pedido-top">
+          <div>
+            <div class="folio-fila">
+              <strong class="folio">{{ pedido.folio }}</strong>
+              <a class="folio-link" [routerLink]="['/confirmacion', pedido.folio]">Ver seguimiento →</a>
+            </div>
+            <span class="fecha">{{ pedido.fechaCreacion | date: 'dd/MM/yyyy · HH:mm' }}</span>
+          </div>
+
+          <div class="estado-control">
+            <span class="estado-badge" [class]="claseEstado(pedido.estado)">
+              {{ pedido.estado }}
+            </span>
+
+            <select
+              [value]="pedido.estado"
+              aria-label="Cambiar estado del pedido"
+              (change)="cambiarEstado(pedido, $any($event.target).value)">
+              @for (est of estadosDisponibles; track est) {
+                <option [value]="est" [selected]="est === pedido.estado">{{ est }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="pedido-grid">
+          <div class="info-bloque">
+            <h3>Cliente</h3>
+            <p><strong>{{ pedido.nombreCliente }}</strong></p>
+            <p>{{ pedido.telefono }}</p>
+            <p>{{ pedido.correo }}</p>
+          </div>
+
+          <div class="info-bloque">
+            <h3>Detalle</h3>
+            <ul class="detalles-lista">
+              @for (item of pedido.detalles; track $index) {
+                <li>
+                  {{ item.cantidad }} × {{ item.nombreProducto }}
+                  @if (item.extraSeleccionado) {
+                    <span>({{ item.extraSeleccionado }})</span>
+                  }
+                </li>
+              }
+            </ul>
+          </div>
+
+          <div class="info-bloque">
+            <h3>Entrega y pago</h3>
+            <p>
+              {{ pedido.tipoRecogida }}
+              @if (pedido.horaRecogida) {
+                ({{ pedido.horaRecogida }})
+              }
+            </p>
+            <p>{{ pedido.metodoPago }}</p>
+            <p class="total-pedido">${{ pedido.total }} MXN</p>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+}

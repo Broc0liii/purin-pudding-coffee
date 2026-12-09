@@ -1,0 +1,79 @@
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-texto">
+      <p class="eyebrow">HECHO CON CARIÑO, SERVIDO CON UNA SONRISA</p>
+      <h1>Tu pausa más dulce empieza aquí.</h1>
+      <p class="hero-subtitulo">
+        Café de especialidad, sabores de Japón y un poquito de Pompompurin en cada visita.
+      </p>
+
+      <div class="hero-acciones">
+        <a class="btn-cafe" routerLink="/menu">Descubrir el menú →</a>
+        <a class="btn-blanco" routerLink="/visitanos">Ven a conocernos</a>
+      </div>
+
+      <p class="hero-nota">Recién hecho · Mucho amor · Cero prisas</p>
+    </div>
+
+    <div class="hero-media">
+      <div class="foto-marco">
+        <img src="assets/img/purin-combo.jpg" alt="Purin caramel pudding y latte de Pompompurin" />
+      </div>
+      <p class="foto-pie">UN PUDÍN, UN CAFÉ Y TU PERSONA FAVORITA.</p>
+    </div>
+  </div>
+</section>
+
+<section class="destacados-section">
+  <div class="container">
+    <p class="eyebrow">LOS MÁS QUERIDOS</p>
+    <h2>Pequeños antojos. Grandes sonrisas.</h2>
+    <p class="section-subtitulo">Nuestros favoritos para hacer bonito cualquier día.</p>
+
+    @if (cargando) {
+      <p class="estado-texto">Cargando nuestros favoritos...</p>
+    } @else if (error) {
+      <p class="estado-texto">{{ error }}</p>
+    } @else {
+      <div class="productos-grid">
+        @for (producto of destacados; track producto.id) {
+          <app-producto-card [producto]="producto" modo="inicio" />
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<section class="franja-matcha" aria-label="Valores del café">
+  <div class="container">
+    <p>CAFÉ CON CALMA &nbsp; ✦ &nbsp; SABORES DE JAPÓN &nbsp; ✦ &nbsp; MOMENTOS KAWAII &nbsp; ✦ &nbsp; HECHO AQUÍ, CON AMOR</p>
+  </div>
+</section>
+
+<section class="historia-section">
+  <div class="container historia-grid">
+    <div class="historia-media">
+      <div class="foto-marco">
+        <img src="assets/img/cafe-interior.jpg" alt="Interior acogedor de Purin Puding Coffee" />
+      </div>
+    </div>
+
+    <div class="historia-texto">
+      <p class="eyebrow">UN RINCÓN PARA QUEDARTE</p>
+      <h2>Aquí, la vida va un poquito más lento.</h2>
+      <p class="historia-parrafo">
+        Nos inspiramos en los kissaten japoneses y en la ternura de Pompompurin para crear un lugar
+        donde siempre hay algo rico y una silla para ti.
+      </p>
+      <a class="btn-cafe" routerLink="/nosotros">Conoce nuestra historia →</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final">
+  <div class="container">
+    <h2>Tu próximo plan bonito ya tiene lugar.</h2>
+    <p>Una cita, una tarde con amigas o un café contigo. Te guardamos una mesa.</p>
+    <a class="btn-cafe" routerLink="/visitanos">Reservar mi momento →</a>
+  </div>
+</section>

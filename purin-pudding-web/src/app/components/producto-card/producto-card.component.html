@@ -1,0 +1,47 @@
+<article class="card producto-card" [class.agotado]="!producto.disponible">
+  <a class="producto-imagen-link" [routerLink]="['/menu', producto.id]">
+    @if (!producto.disponible) {
+      <span class="badge-agotado">Agotado</span>
+    }
+    <img [src]="producto.imagenUrl" [alt]="producto.nombre" loading="lazy" />
+  </a>
+
+  <div class="producto-body">
+    @if (modo === 'menu' && producto.etiqueta) {
+      <span class="producto-etiqueta">{{ producto.etiqueta }}</span>
+    }
+
+    <h3 class="producto-nombre">
+      <a [routerLink]="['/menu', producto.id]">{{ producto.nombre }}</a>
+    </h3>
+
+    <p class="producto-desc">{{ producto.descripcionCorta }}</p>
+
+    <div class="producto-footer">
+      <div class="producto-precio-wrap">
+        <span class="producto-precio">${{ producto.precio }} MXN</span>
+
+        @if (modo === 'inicio') {
+          <span class="separador">·</span>
+          <a class="ver-link" [routerLink]="['/menu', producto.id]">Ver delicia →</a>
+        }
+      </div>
+
+      @if (modo === 'menu') {
+        <button
+          type="button"
+          class="btn-amarillo btn-agregar"
+          [disabled]="!producto.disponible"
+          (click)="agregarAlCarrito()">
+          @if (!producto.disponible) {
+            Agotado
+          } @else if (agregado) {
+            Agregado ✓
+          } @else {
+            Agregar +
+          }
+        </button>
+      }
+    </div>
+  </div>
+</article>

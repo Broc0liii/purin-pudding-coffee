@@ -1,0 +1,66 @@
+<section class="menu-header">
+  <div class="container">
+    <p class="eyebrow">ANTOJOS CON UN TOQUE KAWAII</p>
+    <h1>¿Qué se te antoja hoy?</h1>
+    <p class="header-subtitulo">
+      De tu primer sorbito al último bocado, todo está hecho para alegrarte el día.
+    </p>
+  </div>
+</section>
+
+<section class="menu-contenido">
+  <div class="container">
+    <div class="filtros-barra" role="tablist" aria-label="Categorías del menú">
+      <button
+        type="button"
+        class="filtro-pill"
+        [class.activo]="categoriaActivaId === null"
+        (click)="seleccionarCategoria(null)">
+        Todo el menú
+      </button>
+
+      @for (categoria of categorias; track categoria.id) {
+        <button
+          type="button"
+          class="filtro-pill"
+          [class.activo]="categoriaActivaId === categoria.id"
+          (click)="seleccionarCategoria(categoria.id)">
+          {{ categoria.nombre }}
+        </button>
+      }
+    </div>
+
+    <div class="info-subbarra">
+      <span>{{ productos.length }} {{ productos.length === 1 ? 'delicia' : 'delicias' }} para ti</span>
+      <span>Precios en MXN · IVA incluido</span>
+      <span>Preparado al momento</span>
+    </div>
+
+    @if (cargando) {
+      <p class="estado-mensaje">Cargando menú...</p>
+    } @else if (error) {
+      <div class="card estado-error">
+        <p>{{ error }}</p>
+        <button type="button" class="btn-cafe" (click)="cargarProductos(categoriaActivaId)">
+          Reintentar
+        </button>
+      </div>
+    } @else if (productos.length === 0) {
+      <p class="estado-mensaje">Por ahora no hay delicias en esta categoría.</p>
+    } @else {
+      <div class="productos-grid">
+        @for (p of productos; track p.id) {
+          <app-producto-card [producto]="p" modo="menu" />
+        }
+      </div>
+    }
+
+    <aside class="alergenos-aviso">
+      <h2>Que todos disfruten su momento.</h2>
+      <p>
+        Tenemos leche vegetal disponible. Si tienes alguna alergia, cuéntanos antes de pedir:
+        nuestra cocina trabaja con leche, huevo, trigo y frutos secos.
+      </p>
+    </aside>
+  </div>
+</section>

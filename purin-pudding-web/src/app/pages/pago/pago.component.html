@@ -1,0 +1,223 @@
+<section class="pago-page">
+  <div class="container">
+    <nav class="pasos" aria-label="Progreso del pedido">
+      <a routerLink="/carrito">1. Tu pedido</a>
+      <span>→</span>
+      <strong class="paso-actual">2. Datos y pago</strong>
+      <span>→</span>
+      <span>3. A disfrutar</span>
+    </nav>
+
+    <h1 class="pago-titulo">Ya casi es tuyo.</h1>
+
+    @if (errorApi) {
+      <div class="alerta-error" role="alert">
+        {{ errorApi }}
+      </div>
+    }
+
+    <form class="pago-grid" [formGroup]="formulario" (ngSubmit)="confirmarPedido()" novalidate>
+      <div class="pago-formulario">
+        <section class="bloque-form">
+          <h2>01 ¿Quién recoge las delicias?</h2>
+
+          <div class="campos-fila">
+            <div class="campo">
+              <label for="nombreCliente">Nombre completo</label>
+              <input
+                id="nombreCliente"
+                type="text"
+                formControlName="nombreCliente"
+                placeholder="Tu nombre" />
+              @if (mostrarError('nombreCliente')) {
+                <span class="error-texto">Ingresa tu nombre completo.</span>
+              }
+            </div>
+
+            <div class="campo">
+              <label for="telefono">Teléfono</label>
+              <input
+                id="telefono"
+                type="tel"
+                formControlName="telefono"
+                placeholder="55 0000 0000" />
+              @if (mostrarError('telefono')) {
+                <span class="error-texto">Ingresa un teléfono válido de 10 dígitos.</span>
+              }
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input
+              id="correo"
+              type="email"
+              formControlName="correo"
+              placeholder="tucorreo@ejemplo.com" />
+            @if (mostrarError('correo')) {
+              <span class="error-texto">Ingresa un correo electrónico válido.</span>
+            }
+          </div>
+        </section>
+
+        <section class="bloque-form">
+          <h2>02 Recoge a tu ritmo</h2>
+
+          <div class="opciones-fila">
+            <button
+              type="button"
+              class="opcion-btn"
+              [class.activa]="tipoRecogida === 'Lo antes posible'"
+              (click)="seleccionarTipoRecogida('Lo antes posible')">
+              Lo antes posible @if (tipoRecogida === 'Lo antes posible') { <span>✓</span> }
+            </button>
+
+            <button
+              type="button"
+              class="opcion-btn"
+              [class.activa]="tipoRecogida === 'Elegir una hora'"
+              (click)="seleccionarTipoRecogida('Elegir una hora')">
+              Elegir una hora @if (tipoRecogida === 'Elegir una hora') { <span>✓</span> }
+            </button>
+          </div>
+
+          @if (tipoRecogida === 'Elegir una hora') {
+            <div class="campo campo-hora">
+              <label for="horaRecogida">Hora de recogida</label>
+              <select id="horaRecogida" formControlName="horaRecogida">
+                <option value="">Selecciona una hora</option>
+                @for (hora of horarios; track hora) {
+                  <option [value]="hora">{{ hora }}</option>
+                }
+              </select>
+              @if (mostrarError('horaRecogida')) {
+                <span class="error-texto">Elige una hora para recoger tu pedido.</span>
+              }
+            </div>
+          }
+
+          <p class="nota-suave">
+            Recogida en cafetería · Lista en 15–20 min<br>
+            Te enviaremos la ubicación y el aviso de preparación por correo.
+          </p>
+        </section>
+
+        <section class="bloque-form">
+          <h2>03 Un último paso</h2>
+
+          <div class="opciones-fila">
+            <button
+              type="button"
+              class="opcion-btn"
+              [class.activa]="metodoPago === 'Tarjeta'"
+              (click)="seleccionarMetodoPago('Tarjeta')">
+              Tarjeta @if (metodoPago === 'Tarjeta') { <span>✓</span> }
+            </button>
+
+            <button
+              type="button"
+              class="opcion-btn"
+              [class.activa]="metodoPago === 'Pagar al recoger'"
+              (click)="seleccionarMetodoPago('Pagar al recoger')">
+              Pagar al recoger @if (metodoPago === 'Pagar al recoger') { <span>✓</span> }
+            </button>
+          </div>
+
+          @if (metodoPago === 'Tarjeta') {
+            <div class="campo">
+              <label for="numeroTarjeta">Número de tarjeta</label>
+              <input
+                id="numeroTarjeta"
+                type="text"
+                inputmode="numeric"
+                maxlength="19"
+                formControlName="numeroTarjeta"
+                placeholder="0000 0000 0000 0000" />
+              @if (mostrarError('numeroTarjeta')) {
+                <span class="error-texto">Ingresa 16 dígitos de tarjeta (pago simulado).</span>
+              }
+            </div>
+
+            <div class="campos-fila">
+              <div class="campo">
+                <label for="vencimiento">Vencimiento</label>
+                <input
+                  id="vencimiento"
+                  type="text"
+                  maxlength="7"
+                  formControlName="vencimiento"
+                  placeholder="MM / AA" />
+                @if (mostrarError('vencimiento')) {
+                  <span class="error-texto">Usa el formato MM / AA.</span>
+                }
+              </div>
+
+              <div class="campo">
+                <label for="cvv">Código de seguridad</label>
+                <input
+                  id="cvv"
+                  type="password"
+                  inputmode="numeric"
+                  maxlength="4"
+                  formControlName="cvv"
+                  placeholder="CVV" />
+                @if (mostrarError('cvv')) {
+                  <span class="error-texto">Ingresa 3 o 4 dígitos.</span>
+                }
+              </div>
+            </div>
+          }
+
+          <p class="nota-suave">
+            Al confirmar aceptas nuestros términos y aviso de privacidad. Tu información de pago se procesa de forma segura.
+          </p>
+        </section>
+      </div>
+
+      <aside class="resumen-card">
+        <h2>Tu momento dulce</h2>
+
+        <div class="resumen-lineas">
+          @for (item of carritoService.items(); track item.productoId + '-' + (item.extraId ?? 'base')) {
+            <div class="resumen-fila">
+              <span>{{ item.cantidad }} × {{ item.nombre }}</span>
+              <span>${{ precioLinea(item) }}</span>
+            </div>
+          }
+        </div>
+
+        <div class="resumen-totales">
+          <div class="resumen-fila">
+            <span>Subtotal</span>
+            <span>${{ carritoService.subtotal() }}</span>
+          </div>
+          <div class="resumen-fila">
+            <span>Recoger en cafetería</span>
+            <span>Gratis</span>
+          </div>
+        </div>
+
+        <div class="resumen-total-final">
+          <span>Total</span>
+          <strong>${{ carritoService.subtotal() }} MXN</strong>
+        </div>
+
+        <p class="resumen-iva">IVA incluido. Sin cargos sorpresa.</p>
+
+        <button type="submit" class="btn-cafe btn-confirmar" [disabled]="enviando">
+          @if (enviando) {
+            Procesando...
+          } @else if (metodoPago === 'Pagar al recoger') {
+            Confirmar pedido · ${{ carritoService.subtotal() }}
+          } @else {
+            Confirmar y pagar · ${{ carritoService.subtotal() }}
+          }
+        </button>
+
+        <p class="resumen-nota">
+          Revisa que tu correo sea correcto. Ahí recibirás la confirmación de tu pedido.
+        </p>
+      </aside>
+    </form>
+  </div>
+</section>

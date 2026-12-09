@@ -1,0 +1,167 @@
+<div class="barra-superior">
+  <p class="conteo">{{ productos.length }} productos en el menú</p>
+  <button type="button" class="btn-cafe" (click)="abrirNuevo()">+ Nuevo producto</button>
+</div>
+
+@if (mensajeExito) {
+  <div class="alerta-ok" role="status">{{ mensajeExito }}</div>
+}
+
+@if (mensajeError && !modalAbierto) {
+  <div class="alerta-error" role="alert">{{ mensajeError }}</div>
+}
+
+@if (cargando) {
+  <p class="estado-texto">Cargando productos...</p>
+} @else {
+  <div class="card tabla-card">
+    <div class="tabla-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Estado</th>
+            <th class="col-acciones">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of productos; track p.id) {
+            <tr>
+              <td>
+                <div class="prod-celda">
+                  <img [src]="p.imagenUrl" [alt]="p.nombre" />
+                  <div>
+                    <strong>{{ p.nombre }}</strong>
+                    <span>{{ p.categoriaNombre }}</span>
+                  </div>
+                </div>
+              </td>
+              <td class="precio-celda">${{ p.precio }} MXN</td>
+              <td>
+                <button
+                  type="button"
+                  class="estado-badge"
+                  [class.disponible]="p.disponible"
+                  [class.agotado]="!p.disponible"
+                  (click)="alternarDisponibilidad(p)">
+                  {{ p.disponible ? 'Disponible' : 'Agotado' }}
+                </button>
+              </td>
+              <td class="col-acciones">
+                <div class="acciones-grupo">
+                  <button type="button" class="btn-accion" (click)="abrirEditar(p)">Editar</button>
+                  <button type="button" class="btn-accion eliminar" (click)="eliminar(p)">Eliminar</button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}
+
+@if (modalAbierto) {
+  <div class="modal-backdrop" (click)="cerrarModal()">
+    <div class="card modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>{{ productoEditandoId ? 'Editar producto' : 'Nuevo producto' }}</h2>
+        <button type="button" class="btn-cerrar" aria-label="Cerrar" (click)="cerrarModal()">✕</button>
+      </div>
+
+      @if (mensajeError) {
+        <div class="alerta-error" role="alert">{{ mensajeError }}</div>
+      }
+
+      <form [formGroup]="formulario" (ngSubmit)="guardarProducto()" novalidate>
+        <div class="form-grid-2">
+          <div class="campo">
+            <label for="prod-nombre">Nombre</label>
+            <input id="prod-nombre" type="text" formControlName="nombre" placeholder="Ej. Purin caramel pudding" />
+            @if (mostrarError('nombre')) {
+              <span class="error-texto">El nombre es obligatorio.</span>
+            }
+          </div>
+
+          <div class="campo">
+            <label for="prod-cat">Categoría</label>
+            <select id="prod-cat" formControlName="categoriaId">
+              <option [value]="0" disabled>Selecciona una categoría</option>
+              @for (cat of categorias; track cat.id) {
+                <option [value]="cat.id">{{ cat.nombre }}</option>
+              }
+            </select>
+            @if (mostrarError('categoriaId')) {
+              <span class="error-texto">Selecciona una categoría.</span>
+            }
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="campo">
+            <label for="prod-etiqueta">Etiqueta</label>
+            <input id="prod-etiqueta" type="text" formControlName="etiqueta" placeholder="Ej. EL FAVORITO" />
+          </div>
+
+          <div class="campo">
+            <label for="prod-precio">Precio (MXN)</label>
+            <input id="prod-precio" type="number" step="0.01" formControlName="precio" />
+            @if (mostrarError('precio')) {
+              <span class="error-texto">Ingresa un precio mayor a 0.</span>
+            }
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="prod-img">URL de imagen</label>
+          <input id="prod-img" type="text" formControlName="imagenUrl" placeholder="assets/img/purin-latte.jpg" />
+        </div>
+
+        <div class="campo">
+          <label for="prod-corta">Descripción corta</label>
+          <input id="prod-corta" type="text" formControlName="descripcionCorta" />
+          @if (mostrarError('descripcionCorta')) {
+            <span class="error-texto">La descripción corta es obligatoria.</span>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="prod-larga">Descripción larga</label>
+          <textarea id="prod-larga" rows="2" formControlName="descripcionLarga"></textarea>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="campo">
+            <label for="prod-dato">Dato dulce</label>
+            <input id="prod-dato" type="text" formControlName="datoDulce" />
+          </div>
+
+          <div class="campo">
+            <label for="prod-alergenos">Alérgenos</label>
+            <input id="prod-alergenos" type="text" formControlName="alergenos" />
+          </div>
+        </div>
+
+        <div class="checks-fila">
+          <label class="check-item">
+            <input type="checkbox" formControlName="disponible" />
+            <span>Disponible</span>
+          </label>
+
+          <label class="check-item">
+            <input type="checkbox" formControlName="destacado" />
+            <span>Destacado en inicio</span>
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-blanco" (click)="cerrarModal()">Cancelar</button>
+          <button type="submit" class="btn-cafe" [disabled]="guardando">
+            {{ guardando ? 'Guardando...' : 'Guardar producto' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

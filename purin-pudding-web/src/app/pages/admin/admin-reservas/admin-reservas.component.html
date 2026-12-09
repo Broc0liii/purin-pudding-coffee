@@ -1,0 +1,69 @@
+<div class="barra-superior">
+  <p class="conteo">{{ reservas.length }} {{ reservas.length === 1 ? 'solicitud' : 'solicitudes' }}</p>
+  <button type="button" class="btn-blanco" (click)="cargarReservas()">Actualizar lista</button>
+</div>
+
+@if (error) {
+  <div class="alerta-error" role="alert">{{ error }}</div>
+}
+
+@if (cargando) {
+  <p class="estado-texto">Cargando reservas...</p>
+} @else if (reservas.length === 0) {
+  <div class="card vacio-card">
+    <p>Todavía no hay solicitudes de mesa.</p>
+  </div>
+} @else {
+  <div class="card tabla-card">
+    <div class="tabla-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Fecha y hora</th>
+            <th>Personas</th>
+            <th>Notas</th>
+            <th>Estado</th>
+            <th class="col-acciones">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of reservas; track r.id) {
+            <tr>
+              <td>
+                <strong class="cliente-nombre">{{ r.nombre }}</strong>
+                <span class="cliente-correo">{{ r.correo }}</span>
+              </td>
+              <td class="nowrap">{{ r.fecha }} · {{ r.hora }}</td>
+              <td>{{ r.numeroPersonas }}</td>
+              <td class="notas-celda">{{ r.notas || '—' }}</td>
+              <td>
+                <span class="estado-badge" [class]="claseEstado(r.estado)">
+                  {{ r.estado }}
+                </span>
+              </td>
+              <td class="col-acciones">
+                <div class="acciones-grupo">
+                  <button
+                    type="button"
+                    class="btn-accion confirmar"
+                    [disabled]="r.estado === 'Confirmada'"
+                    (click)="actualizarEstado(r, 'Confirmada')">
+                    Confirmar
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-accion cancelar"
+                    [disabled]="r.estado === 'Cancelada'"
+                    (click)="actualizarEstado(r, 'Cancelada')">
+                    Cancelar
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}

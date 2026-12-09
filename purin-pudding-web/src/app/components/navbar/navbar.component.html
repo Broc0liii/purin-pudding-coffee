@@ -1,0 +1,44 @@
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a class="brand" routerLink="/" (click)="cerrarMenu()">
+      <span class="brand-title">purin puding</span>
+      <span class="brand-sub">COFFEE · HAPPY LITTLE MOMENTS</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+      <a routerLink="/menu" routerLinkActive="activo">Menú</a>
+      <a routerLink="/nosotros" routerLinkActive="activo">Nosotros</a>
+      <a routerLink="/visitanos" routerLinkActive="activo">Visítanos</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="reservar-link" routerLink="/visitanos">Reservar una mesa</a>
+      <a class="btn-cafe pedido-btn" routerLink="/carrito">Mi pedido ({{ cantidadCarrito() }})</a>
+    </div>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-label="Abrir menú"
+      [attr.aria-expanded]="menuAbierto"
+      (click)="alternarMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  @if (menuAbierto) {
+    <div class="mobile-menu">
+      <div class="container mobile-menu-inner">
+        <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }" (click)="cerrarMenu()">Inicio</a>
+        <a routerLink="/menu" routerLinkActive="activo" (click)="cerrarMenu()">Menú</a>
+        <a routerLink="/nosotros" routerLinkActive="activo" (click)="cerrarMenu()">Nosotros</a>
+        <a routerLink="/visitanos" routerLinkActive="activo" (click)="cerrarMenu()">Visítanos</a>
+        <a class="reservar-link" routerLink="/visitanos" (click)="cerrarMenu()">Reservar una mesa</a>
+        <a class="btn-cafe pedido-btn" routerLink="/carrito" (click)="cerrarMenu()">Mi pedido ({{ cantidadCarrito() }})</a>
+      </div>
+    </div>
+  }
+</header>
